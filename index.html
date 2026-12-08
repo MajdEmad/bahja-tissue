@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بهجة – علبة المناديل ثلاثية الأبعاد</title>
 <style>
-:root{--bg1:#f7f1e6;--bg2:#e3d6bf;--ink:#3b0a14;--panel:rgba(255,250,240,.88);--acc:#640e1f;--gold:#c8a055;--line:rgba(100,14,31,.18);
+:root{--bg1:#f7f1e6;--bg2:#e3d6bf;--ink:#3b0a14;--panel:rgba(255,250,240,.96);--acc:#640e1f;--gold:#c8a055;--line:rgba(100,14,31,.18);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1a1d;--bg2:#120a0c;--ink:#f4e8d2;--panel:rgba(40,22,26,.88);--acc:#c8a055;--line:rgba(200,160,85,.25)}}
-:root[data-theme="dark"]{--bg1:#2a1a1d;--bg2:#120a0c;--ink:#f4e8d2;--panel:rgba(40,22,26,.88);--acc:#c8a055;--line:rgba(200,160,85,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1a1d;--bg2:#120a0c;--ink:#f4e8d2;--panel:rgba(40,22,26,.96);--acc:#c8a055;--line:rgba(200,160,85,.25)}}
+:root[data-theme="dark"]{--bg1:#2a1a1d;--bg2:#120a0c;--ink:#f4e8d2;--panel:rgba(40,22,26,.96);--acc:#c8a055;--line:rgba(200,160,85,.25)}
 html,body{height:100%;margin:0}
 body{background:radial-gradient(ellipse at 50% 40%,var(--bg1),var(--bg2));color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;overflow:hidden;position:relative}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
 h1{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:18px;margin:0;font-size:18px;font-weight:700;letter-spacing:.2px}
 h1 small{display:block;font-size:12px;font-weight:400;opacity:.7;margin-top:2px}
-.bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(560px,calc(100% - 24px));background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(60,10,20,.18)}
+.bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(560px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(60,10,20,.18)}
 .row{display:flex;gap:10px}
 button{flex:1;font:inherit;font-size:15px;font-weight:600;padding:11px 8px;border-radius:12px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;transition:.15s}
 button.p{background:var(--acc);color:#fff7e6}
@@ -26,7 +26,6 @@ button:active{transform:scale(.97)}
 input[type=range]{flex:1;accent-color:var(--acc);height:28px}
 .hint{margin-top:8px;font-size:11.5px;opacity:.65;text-align:center}
 
-canvas{filter:drop-shadow(0 16px 22px rgba(60,10,20,.30))}
 :root{--onacc:#fff7e6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--onacc:#2a1a1d}}
 .bar{max-height:calc(100% - 70px);overflow:auto}
@@ -68,7 +67,7 @@ summary{cursor:pointer;font-size:12.5px;margin-top:10px;opacity:.8}
       <button class="sw" data-th="0" style="background:#e9dcc4" aria-label="بيج"></button><button class="sw" data-th="1" style="background:#5a1627" aria-label="ماروني"></button><button class="sw" data-th="2" style="background:#d4b06a" aria-label="ذهبي"></button><button class="sw" data-th="3" style="background:#1d1114" aria-label="داكن"></button>
     </div>
   </details>
-  <div class="hint">اسحب لتدوير العلبة · قرص بإصبعين أو العجلة للتكبير · الطبقة البيضاء هي الويندو</div>
+  <div class="hint">اسحب لتدوير العلبة · انقر مرتين لإعادة الوضع · قرص بإصبعين أو العجلة للتكبير</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -83,7 +82,7 @@ Promise.all([load(SRC_OUT),load(SRC_IN)]).then(([iO,iI])=>init(iO,iI));
 function init(iO,iI){
 const cvs=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.outputEncoding=THREE.sRGBEncoding;
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,1,10,4000);
 scene.add(new THREE.AmbientLight(0xffffff,.68));scene.add(new THREE.HemisphereLight(0xffffff,0x663344,.25));
 const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(200,400,350);scene.add(dl);
@@ -102,10 +101,31 @@ function cleanCv(src){
   x.putImageData(id,0,0);return c}
 const WW=500,WH=900,cF=document.createElement('canvas'),cB=document.createElement('canvas');
 cF.width=cB.width=WW;cF.height=cB.height=WH;
-function buildWin(so,si){ // window panel: white layer = film, inside art cut by the same mask
+// opening: flood-fill the white area inside the red cut line (hole) and the white band between the black outline and the red line (filled with the maroon surface)
+const KH=[297,450],KBd=[227,450];
+function flood(d,sx,sy){
+  const m=new Uint8Array(WW*WH),ok=p=>d[p*4]>200&&d[p*4+1]>195&&d[p*4+2]>195,st=[sy*WW+sx];
+  if(!ok(st[0]))return m;m[st[0]]=1;
+  while(st.length){const p=st.pop(),x=p%WW,y=(p/WW)|0;
+    if(x>0&&!m[p-1]&&ok(p-1)){m[p-1]=1;st.push(p-1)}
+    if(x<WW-1&&!m[p+1]&&ok(p+1)){m[p+1]=1;st.push(p+1)}
+    if(y>0&&!m[p-WW]&&ok(p-WW)){m[p-WW]=1;st.push(p-WW)}
+    if(y<WH-1&&!m[p+WW]&&ok(p+WW)){m[p+WW]=1;st.push(p+WW)}}
+  return m}
+function dil(m,r){const a=new Uint8Array(m.length),b=new Uint8Array(m.length);
+  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++)if(m[y*WW+x])for(let k=-r;k<=r;k++){const X=x+k;if(X>=0&&X<WW)a[y*WW+X]=1}
+  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++)if(a[y*WW+x])for(let k=-r;k<=r;k++){const Y=y+k;if(Y>=0&&Y<WH)b[Y*WW+x]=1}
+  return b}
+function buildWin(so,si){
+  const cr=document.createElement('canvas');cr.width=WW;cr.height=WH;const xr=cr.getContext('2d');
+  xr.drawImage(iO,OUT.cx-215*S,OUT.cy-90*S,100*S,180*S,0,0,WW,WH);
+  const raw=xr.getImageData(0,0,WW,WH).data;
+  const holeD=dil(flood(raw,KH[0],KH[1]),3),bandD=dil(flood(raw,KBd[0],KBd[1]),6);
   const xF=cF.getContext('2d');xF.clearRect(0,0,WW,WH);xF.drawImage(so,OUT.cx-215*S,OUT.cy-90*S,100*S,180*S,0,0,WW,WH);
   const id=xF.getImageData(0,0,WW,WH),d=id.data;
-  for(let i=0;i<d.length;i+=4)d[i+3]=(d[i]>244&&d[i+1]>244&&d[i+2]>244)?38:255;
+  for(let p=0;p<WW*WH;p++){const i=p*4;
+    if(holeD[p])d[i+3]=0;
+    else if(bandD[p]){d[i]=96;d[i+1]=14;d[i+2]=32;d[i+3]=255}}
   xF.putImageData(id,0,0);
   const xB=cB.getContext('2d');xB.setTransform(1,0,0,1,0,0);xB.globalCompositeOperation='source-over';xB.clearRect(0,0,WW,WH);
   xB.translate(WW,0);xB.scale(-1,1);xB.drawImage(si,INN.cx+115*S,INN.cy-90*S,100*S,180*S,0,0,WW,WH);
@@ -161,9 +181,18 @@ ends(bot,-50,50,FL,TB,0,'main');
 ends(sideA,-115,32.5,DU,null,2,'dust');
 ends(sideB,50,32.5,DU,null,2.7,'dust');
 
-const view=new THREE.Group();view.add(root);scene.add(view);
+const view=new THREE.Group();view.rotation.order='YXZ';view.add(root);scene.add(view);
+const shc=document.createElement('canvas');shc.width=shc.height=128;
+{const x=shc.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,'rgba(40,8,18,.55)');g.addColorStop(1,'rgba(40,8,18,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shc),transparent:true,depthWrite:false,opacity:.45}));
+sh.position.z=-90;sh.renderOrder=-1;scene.add(sh);
 
-let t=0,rx=0,ry=0,ob=1,zoom=1,anim=null,playing=false,spd=1,tw=null,vx=0,vy=0,auto=false,dirty=true,wait=0;
+let t=0,zoom=1,anim=null,playing=false,spd=1,tw=null,vx=0,vy=0,hlT=-1,last=0,auto=false,dirty=true,wait=0;
+// free trackball orientation (quaternions): no pitch limit, no gimbal lock, same feel in every direction
+const E=(x,y)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,0,'YXZ'));
+const q0=E(.5,-.6),qI=new THREE.Quaternion(),q=q0.clone(),qt=q0.clone(),tq=new THREE.Quaternion(),AX=new THREE.Vector3();
+function rot(dx,dy){const a=Math.hypot(dx,dy);if(a<1e-7)return;AX.set(dy,dx,0).normalize();tq.setFromAxisAngle(AX,a);qt.premultiply(tq).normalize()}
+function turnTo(b,dur){if(q.angleTo(b)<.02)return;tw={t0:performance.now(),dur,a:q.clone(),b:b.clone()}}
 const $=id=>document.getElementById(id),sl=$('sl'),H=Math.PI/2;
 const ph=(a,b)=>sm(clamp((t-a)/(b-a)));
 const drag={n:0,pts:new Map(),d0:1,z0:1};
@@ -172,25 +201,30 @@ function apply(){
   endP.forEach(o=>o.g.rotation.x=o.s*H*(1-(o.kind==='tuck'?te:o.kind==='main'?fm:fd)));
   bodyP.forEach(o=>o.g.rotation.y=o.s*H*(1-b));
   root.position.set(-107*b,0,32.5*(1-b));
-  const o=ob*(1-.9*b);view.rotation.set(rx+.5*o,ry-.6*o,0);
+  view.quaternion.copy(q);
   const asp=cam.aspect,tn=Math.tan(17.5*Math.PI/180);
   const dc=Math.max(300/(2*tn),230/(2*tn*asp)),dfl=Math.max(400/(2*tn),380/(2*tn*asp));
   cam.position.set(0,0,(dc+(dfl-dc)*b)*zoom);
-  document.querySelectorAll('#steps [data-t]').forEach(e=>e.classList.toggle('on',Math.abs(+e.dataset.t-t)<.03));
+  sh.scale.set(200+240*b,300+120*b,1);sh.position.y=-12-6*b;
+  if(hlT!==t){hlT=t;document.querySelectorAll('#steps [data-t]').forEach(e=>e.classList.toggle('on',Math.abs(+e.dataset.t-t)<.03))}
   R.render(scene,cam);
 }
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;
   cam.setViewOffset(w,h,0,Math.round($('bar').offsetHeight/2),w,h);cam.updateProjectionMatrix();dirty=true}
 addEventListener('resize',size);
-function go(to){anim={from:t,to,t0:performance.now(),dur:(900+3600*Math.abs(to-t))/spd}}
+function go(to){anim={from:t,to,t0:performance.now(),dur:(900+3600*Math.abs(to-t))/spd};if(to>=.99)turnTo(qI,1300/spd);else if(to<=.01)turnTo(q0,1300/spd)}
 function setPlay(v){playing=v;$('bp').textContent=v?'⏸ إيقاف':'▶ تشغيل';$('bp').classList.toggle('on',v);wait=0;if(!v)anim=null}
 function loop(now){
+  const dt=Math.min(.05,(now-last)/1000||.016);last=now;
   if(anim){const p=clamp((now-anim.t0)/anim.dur);t=anim.from+(anim.to-anim.from)*p;sl.value=Math.round(t*1000);dirty=true;
     if(p>=1){anim=null;wait=now+700/spd}}
   else if(playing&&now>wait)go(t>.5?0:1);
-  if(tw){const p=clamp((now-tw.t0)/tw.dur),e=sm(p);rx=tw.a[0]+(tw.b[0]-tw.a[0])*e;ry=tw.a[1]+(tw.b[1]-tw.a[1])*e;ob=tw.a[2]+(tw.b[2]-tw.a[2])*e;dirty=true;if(p>=1)tw=null}
-  if(!drag.n&&(Math.abs(vx)>1e-4||Math.abs(vy)>1e-4)){ry+=vx;rx=clamp(rx+vy,-1.5,1.5);vx*=.93;vy*=.93;dirty=true}
-  if(auto&&!drag.n&&!tw){ry+=.006;dirty=true}
+  if(tw){const p=clamp((now-tw.t0)/tw.dur);q.copy(tw.a).slerp(tw.b,sm(p));qt.copy(q);dirty=true;if(p>=1)tw=null}
+  else{
+    if(!drag.n&&(Math.abs(vx)>1e-5||Math.abs(vy)>1e-5)){rot(vx*dt*60,vy*dt*60);const f=Math.pow(.92,dt*60);vx*=f;vy*=f}
+    if(auto&&!drag.n)rot(dt*.36,0);
+    if(q.angleTo(qt)>1e-4){q.slerp(qt,1-Math.exp(-dt*30));dirty=true}
+  }
   if(dirty){dirty=false;apply()}
   requestAnimationFrame(loop)}
 size();requestAnimationFrame(loop);
@@ -200,10 +234,8 @@ $('bc').onclick=()=>{setPlay(false);go(0)};
 $('bp').onclick=()=>setPlay(!playing);
 sl.oninput=()=>{setPlay(false);t=sl.value/1000;dirty=true};
 document.querySelectorAll('#steps [data-t]').forEach(e=>e.onclick=()=>{setPlay(false);go(+e.dataset.t)});
-const V={tilt:[0,0,1],front:[0,0,0],side:[0,-1.45,0],heart:[1.15,-.25,0],tulip:[-1.15,.25,0],back:[0,Math.PI,0]};
-document.querySelectorAll('[data-v]').forEach(e=>e.onclick=()=>{
-  ry=((ry+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;auto=false;$('ta').classList.remove('on');vx=vy=0;
-  tw={t0:performance.now(),dur:850,a:[rx,ry,ob],b:V[e.dataset.v]}});
+const V={tilt:q0,front:qI,side:E(0,-1.45),heart:E(1.15,-.25),tulip:E(-1.15,.25),back:E(0,Math.PI)};
+document.querySelectorAll('[data-v]').forEach(e=>e.onclick=()=>{auto=false;$('ta').classList.remove('on');vx=vy=0;tw=null;qt.copy(q);turnTo(V[e.dataset.v],850)});
 const SP=[.5,1,2];$('ts').onclick=()=>{spd=SP[(SP.indexOf(spd)+1)%3];$('ts').textContent='السرعة '+spd+'×'};
 $('tg').onclick=()=>{setGuides(!showG);$('tg').textContent='خطوط القص: '+(showG?'ظاهرة':'مخفية');$('tg').classList.toggle('on',showG);dirty=true};
 $('ta').onclick=()=>{auto=!auto;$('ta').classList.toggle('on',auto)};
@@ -222,14 +254,14 @@ $('shot').onclick=()=>{apply();const c=document.createElement('canvas');c.width=
 $('mx').onclick=()=>{$('modal').hidden=true};
 
 const pd=()=>{const [a,b]=[...drag.pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
-cvs.addEventListener('pointerdown',e=>{cvs.setPointerCapture(e.pointerId);drag.pts.set(e.pointerId,[e.clientX,e.clientY]);drag.n=drag.pts.size;tw=null;vx=vy=0;
+cvs.addEventListener('pointerdown',e=>{cvs.setPointerCapture(e.pointerId);drag.pts.set(e.pointerId,[e.clientX,e.clientY]);drag.n=drag.pts.size;tw=null;vx=vy=0;qt.copy(q);
   if(drag.n===2){drag.d0=pd();drag.z0=zoom}});
 cvs.addEventListener('pointermove',e=>{const p=drag.pts.get(e.pointerId);if(!p)return;
   const dx=e.clientX-p[0],dy=e.clientY-p[1];drag.pts.set(e.pointerId,[e.clientX,e.clientY]);
-  if(drag.n===1){vx=dx*.008;vy=dy*.008;ry+=vx;rx=clamp(rx+vy,-1.5,1.5);dirty=true}
+  if(drag.n===1){const K=5/Math.min(innerWidth,innerHeight);vx=vx*.5+dx*K*.5;vy=vy*.5+dy*K*.5;rot(dx*K,dy*K);drag.tm=performance.now();dirty=true}
   else if(drag.n===2){zoom=clamp(drag.z0*drag.d0/pd(),.45,1.8);dirty=true}});
-const up=e=>{drag.pts.delete(e.pointerId);drag.n=drag.pts.size;vx=vy=0};
-cvs.addEventListener('pointerup',up);cvs.addEventListener('pointercancel',up);
+const up=e=>{drag.pts.delete(e.pointerId);drag.n=drag.pts.size;if(drag.n||performance.now()-(drag.tm||0)>90)vx=vy=0};
+cvs.addEventListener('pointerup',up);cvs.addEventListener('pointercancel',up);cvs.addEventListener('dblclick',()=>document.querySelector('[data-v="tilt"]').click());
 cvs.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(1+e.deltaY*.001),.45,1.8);dirty=true},{passive:false});
 }
 </script>
